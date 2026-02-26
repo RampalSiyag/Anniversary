@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Anniversary</title>
+
+<style>
+body{
+  background: linear-gradient(120deg,#ff9a9e,#fad0c4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  font-family: Arial;
+  overflow:hidden;
+}
+
+/* 🎂 CARD */
+.card{
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  animation: pop 1s ease;
+  max-width:500px;
+  z-index:2;
+}
+
+@keyframes pop{
+  from{transform:scale(0);}
+  to{transform:scale(1);}
+}
+
+h1{ color:#ff4e50; }
+
+button{
+  padding:10px 20px;
+  border:none;
+  background:#ff4e50;
+  color:white;
+  border-radius:10px;
+  cursor:pointer;
+  margin:8px;
+}
+
+/* 🎁 CLICK ME BUTTON HIDDEN */
+#clickBtn{
+  display:none;
+  opacity:0;
+  transition:0.6s;
+}
+
+/* 📸 GALLERY */
+#gallery{
+  display:none;
+}
+
+/* 🖼️ IMAGES & 🎬 VIDEO */
+#gallery img, #gallery video{
+  position:absolute;
+  width:230px;
+  height:230px;
+  object-fit:cover;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+  animation: float 4s ease-in-out infinite;
+}
+
+/* 📍 POSITIONS */
+#img1{ top:40px; left:180px; }
+#img2{ top:50px; right:180px; }
+#vid4{ bottom:60px; left:300px; }
+
+/* 🌊 FLOAT ANIMATION */
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+  100%{transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <h1>🎉 Happy Anniversary 🎂</h1>
+  <p>Wishing you lots of happiness & bugs-free life 😄</p>
+
+  <!-- 🎁 HIDDEN INITIALLY -->
+  <button id="clickBtn" onclick="showMsg()">Click Me 🎁</button>
+  <br>
+
+  <button onclick="checkBirthday()">Are you beautiful? 🎂</button>
+  <button onclick="belatedBirthday()">Not beautiful 🎉</button>
+
+</div>
+
+<!-- 💖 FLOATING MEMORIES -->
+<div id="gallery">
+  <img id="img1" src="pooja1.jpeg">
+  <img id="img2" src="pooja2.jpeg">
+
+  <video id="vid4" autoplay loop muted playsinline>
+    <source src="pooja_video.mp4" type="video/mp4">
+  </video>
+</div>
+
+<script>
+
+function showMsg(){
+  alert("May your day be filled with joy and laughter! 🎉 Surprise below ->");
+  document.getElementById("gallery").style.display = "block";
+}
+
+function checkBirthday(){
+  let today = new Date();
+  let day = today.getDate();
+  let month = today.getMonth();
+
+  if(day === 14 && month === 1){
+    alert("🎂 Happy Anniversary! 🎉");
+  } else {
+    alert("Jhuthiiii❌ You are not beautiful! 😜");
+  }
+}
+
+function belatedBirthday(){
+  let today = new Date();
+  let day = today.getDate();
+  let month = today.getMonth();
+
+  if(!(day === 14 && month === 1)){
+    alert("🎉 Just Kidding , You are beautiful! Surprise for you -> Use Click me 💖");
+
+    let btn = document.getElementById("clickBtn");
+    btn.style.display = "inline-block";
+
+    setTimeout(() => {
+      btn.style.opacity = "1";   // 🌟 fade in
+    }, 100);
+
+  } else {
+    alert("🎂 It's your actual anniversary today!");
+  }
+}
+
+</script>
+
+</body>
+</html>
