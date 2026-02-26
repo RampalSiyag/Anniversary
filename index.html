@@ -22,7 +22,7 @@ body{
   text-align:center;
   box-shadow:0 10px 25px rgba(0,0,0,0.2);
   animation: pop 1s ease;
-  max-width:500px;
+  max-width:600px;
   z-index:2;
 }
 
@@ -55,21 +55,28 @@ button{
   display:none;
 }
 
-/* 🖼️ IMAGES & 🎬 VIDEO */
-#gallery img, #gallery video{
+/* 🖼️ IMAGES & 🎬 VIDEO (BIGGER SIZE) */
+#gallery img, 
+#gallery video{
   position:absolute;
-  width:230px;
-  height:230px;
+  width:300px;
+  height:300px;
   object-fit:cover;
   border-radius:20px;
   box-shadow:0 10px 25px rgba(0,0,0,0.3);
   animation: float 4s ease-in-out infinite;
 }
 
-/* 📍 POSITIONS */
-#img1{ top:40px; left:180px; }
-#img2{ top:50px; right:180px; }
-#vid4{ bottom:60px; left:300px; }
+/* 📍 NEW POSITIONS (CLOSER TO CARD) */
+#img1{ top:80px; left:60px; }
+
+#img2{ top:80px; right:60px; }
+
+#vid4{
+  bottom:40px;
+  left:50%;
+  transform:translateX(-50%);
+}
 
 /* 🌊 FLOAT ANIMATION */
 @keyframes float{
@@ -87,7 +94,6 @@ button{
   <h1>🎉 Happy Anniversary 🎂</h1>
   <p>Wishing you lots of happiness & bugs-free life 😄</p>
 
-  <!-- 🎁 HIDDEN INITIALLY -->
   <button id="clickBtn" onclick="showMsg()">Click Me 🎁</button>
   <br>
 
@@ -137,7 +143,7 @@ function belatedBirthday(){
     btn.style.display = "inline-block";
 
     setTimeout(() => {
-      btn.style.opacity = "1";   // 🌟 fade in
+      btn.style.opacity = "1";
     }, 100);
 
   } else {
